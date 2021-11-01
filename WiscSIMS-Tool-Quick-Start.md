@@ -31,15 +31,15 @@ For each plug/sample mount, at least one reflected light image is required.
 
   [[/images/image005.png]]
 
-1. Select “Point” in the “Preset Mode” section.
+- Select “Point” in the “Preset Mode” section.
 
   [[/images/image006.png]]
 
-1. Modify comment as you like. Comments are like IDs for SIMS spots.  
+- Modify comment as you like. Comments are like IDs for SIMS spots.  
 
   [[/images/image007.png]]
 
-1. Click on the image to select SIMS spots.
+- Click on the image to select SIMS spots.
 
   [[/images/image008.png]]
 
