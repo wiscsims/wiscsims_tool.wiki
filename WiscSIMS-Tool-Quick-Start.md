@@ -1,10 +1,12 @@
 ## Preset SIMS spots
+
 For the SIMS session at the WiscSIMS, we need QGIS project files which includes sample image and locations of SIMS spot. 
 For each plug/sample mount, at least one reflected light image is required.
 
-> Create a new folder for SIMS session, and copy reflected light images to the folder. From now on, we will call this folder “SIMS folder”.
+> __Create a new folder for SIMS session, and copy reflected light images to the folder. From now on, we will call this folder “_SIMS folder_”.__
 
 ### Steps 🚶‍♀️
+
 - Open QGIS
 
 - Create a blank project (Project > New) and save it to the SIMS folder.
@@ -18,6 +20,7 @@ For each plug/sample mount, at least one reflected light image is required.
   [[/images/image002.png]]
 
 - Select “Preset” tab in the WiscSIMS Tool widget.
+
   [[/images/image003.png]]
 
 - Create a new vector layer for preset points by clicking “New” button in the “Layer” section and save it to the SIMS folder. This process creates shape files with different extension (.cpg, .bdf, .prj, .shp, .shx). We will need all of them.
