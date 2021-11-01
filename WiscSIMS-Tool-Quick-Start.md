@@ -14,6 +14,7 @@ For each plug/sample mount, at least one reflected light image is required.
 - Drag & Drop the reflected light image from the SIMS folder to the canvas (main white blank space in QGIS application).
 
 - Activate WiscSIMS Tool by clicking plugin button in the Toolbar. 
+
   [[/images/image002.png]]
 
 - Select “Preset” tab in the WiscSIMS Tool widget.
@@ -25,7 +26,7 @@ For each plug/sample mount, at least one reflected light image is required.
 
 - Type in pixel size of placed image. If you do not know the pixel size of the image, please leave it as is.
 
-  [[/images/image005png]]
+  [[/images/image005.png]]
 
 1. Select “Point” in the “Preset Mode” section.
 
