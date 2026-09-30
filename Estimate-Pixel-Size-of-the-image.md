@@ -1,19 +1,43 @@
-If your images have scale bars, you can use the Line Mode of the WiscSIMS Tool to find pixel size with following steps.
+Use the **Pixel Size** tab to measure image scale from a known scale bar and apply it to **Preset**. This replaces the older method of adjusting pixel size manually in Line mode.
 
-1. Create a layer for the preset (if there is none)
+## Choose the scale bar endpoints
 
-2. Select Line Mode
+The microscopy image below has a scale bar labeled **1000 µm**. Use the small black vertical ticks at the left and right ends as your click positions.
 
-   [[/images/pixel_size/img1.png]]
+<a href="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/pixel-size-source.png"><img src="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/pixel-size-scale-bar.png" width="900" alt="Enlarged 1000 micrometer scale bar with the QGIS measurement line connecting its end ticks"></a>
 
-3. Left-click at the starting point of the scale bar on the image
+*The orange line is the plugin's measurement. Click the image to open the original microscopy image.*
 
-4. Right-click at the end of the scale bar
+## Watch the measurement
 
-5. Check the line length (e.g., 622.06 µm)
+<a href="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/pixel-size-measurement.gif"><img src="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/pixel-size-measurement.gif" width="1000" alt="GIF showing scale bar measurement, entering 1000 micrometers, and applying pixel size to Preset"></a>
 
-   [[/images/pixel_size/img2.png]]
+*The blue circle highlights the pointer. Click the GIF to view it at full resolution.*
 
-6. Increase/decrease pixel size until line length equals length of the scale bar
+## Measure and apply
 
-   [[/images/pixel_size/img3.png]]
+1. Load your sample image into QGIS and activate the WiscSIMS Tool map tool.
+2. Select **Pixel Size**.
+3. Left click the scale bar's left end tick, then its right end tick. **Measured distance** is filled in from the map coordinates.
+4. Enter **1000** in **Real length of the scale bar** for this image, whose printed length is 1000 µm.
+5. Check the calculated pixel size, then click **Apply pixel size to Preset**. This copies the result to **Preset > Spot size and scale > Pixel size** and switches to Preset.
+
+You can measure pixel size before creating a preset layer. To start another measurement, click the map again.
+
+<a href="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/pixel-size-current.png"><img src="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/pixel-size-current.png" width="400" alt="Pixel Size still screenshot with 1148.5 map units measured, 1000 micrometers entered, and a result displayed as 0.87 micrometers per map unit"></a>
+
+## Read the result
+
+| Value | Source | Still screenshot example |
+| --- | --- | --- |
+| **Measured distance** | The two selected map positions | 1148.5 map units |
+| **Real length of the scale bar** | The label printed on the image | 1000 µm |
+| Pixel size under **Apply the result** | Known length divided by measured distance | Displayed as 0.87 µm / map unit |
+
+The still screenshot gives `1000 / 1148.5 ≈ 0.8707 µm / map unit`. The GIF uses separately selected endpoints and also gives approximately 0.87 µm per map unit. The measured distance may differ slightly with the click positions; always use the measurement for your own image.
+
+A map unit represents a pixel only when the map coordinates use image pixels. For a positioned or georeferenced image, the plugin uses the distance in its map coordinates.
+
+Once applied, Preset calculates spot diameter in map units as `spot diameter in µm / pixel size`. Set **Spot diameter** to your planned SIMS spot size before adding spots.
+
+Return to the [WiscSIMS Tool Quick Start](https://github.com/wiscsims/wiscsims_tool/wiki/WiscSIMS-Tool-Quick-Start) to continue with Point, Line, or Grid placement.

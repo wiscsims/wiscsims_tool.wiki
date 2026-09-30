@@ -1,52 +1,108 @@
-## Preset SIMS spots
+Use WiscSIMS Tool to prepare a QGIS project containing your sample images and planned SIMS spots. For each sample mount, include at least one reflected light image.
 
-For the SIMS session at the WiscSIMS, we need QGIS project files which includes sample image and locations of SIMS spot. 
-For each plug/sample mount, at least one reflected light image is required.
+This guide shows the updated interface with **Import**, **Preset**, and **Pixel Size** tabs. Screenshots and the GIF were captured from the current development UI with QGIS 3.44.13. The version distributed through the QGIS Plugin Repository may show older controls.
 
-> __Create a new folder for SIMS session, and copy reflected light images to the folder. From now on, we will call this folder “_SIMS folder_”.__
+## 1. Prepare your SIMS folder
 
-### Steps 🚶‍♀️
+1. Create a folder for the SIMS session and copy your reflected light images into it. We will call it the **SIMS folder**.
+2. Open QGIS, choose **Project > New**, and save the project in the SIMS folder.
+3. Drag a sample image from the SIMS folder onto the QGIS map canvas.
+4. Open WiscSIMS Tool using its toolbar button or **Plugins > WiscSIMS > WiscSIMS Tool**. Keep this map tool active while selecting positions.
 
-- Open QGIS
+The dock can be widened. Scroll within a tab if some controls are below the visible area.
 
-- Create a blank project (Project > New) and save it to the SIMS folder.
+## 2. Create a layer for your spots
 
-  [[/images/image001.png]]
+1. Select **Preset**.
+2. Under **Destination layer**, click **New layer…** and save the ESRI Shapefile in the SIMS folder.
+3. Confirm that your new layer is selected in the dropdown.
 
-- Drag & Drop the reflected light image from the SIMS folder to the canvas (main white blank space in QGIS application).
+You can also select an existing point layer with a `Comment` field and a single symbol renderer. The list updates when layers are added or removed.
 
-- Activate WiscSIMS Tool by clicking plugin button in the Toolbar. 
+Keep the shapefile's companion files together: `.shp`, `.shx`, `.dbf`, `.prj`, and `.cpg`. Include all of them with the project and images when sharing the SIMS folder.
 
-  [[/images/image002.png]]
+<a href="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/preset-point-current.png"><img src="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/preset-point-current.png" width="400" alt="Updated Preset Point interface showing destination layer, spot size, pixel size, comment numbering, and placement controls"></a>
 
-- Select “Preset” tab in the WiscSIMS Tool widget.
+## 3. Measure pixel size from a scale bar
 
-  [[/images/image003.png]]
+Calibrate the image before choosing spots so their displayed diameter corresponds to the size in µm. If you already know the image's pixel size in µm per map unit, enter it directly under **Preset > Spot size and scale**. Loading a supported Stage Navigator alignment file in **Import** also updates this value.
 
-- Create a new vector layer for preset points by clicking “New” button in the “Layer” section and save it to the SIMS folder. This process creates shape files with different extension (.cpg, .bdf, .prj, .shp, .shx). We will need all of them.
+For an image with a scale bar, use the dedicated **Pixel Size** tab. The example below uses a microscopy image whose scale bar is labeled **1000 µm**.
 
-  [[/images/image004.png]]
+<a href="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/pixel-size-measurement.gif"><img src="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/pixel-size-measurement.gif" width="1000" alt="Animated demonstration: open Pixel Size, click both ends of the 1000 micrometer scale bar, enter 1000, and apply the calculated pixel size to Preset"></a>
 
-- Type in pixel size of placed image. If you do not know the pixel size of the image, please leave it as is.
+*The blue circle highlights the pointer and click locations. Click the GIF to view it at full resolution.*
 
-  [[/images/image005.png]]
+1. Select **Pixel Size**.
+2. Under **Measure on the map**, zoom in until you can see both small black vertical ticks at the ends of the scale bar. Left click the left tick, then the right tick. The plugin fills in **Start**, **End**, and **Measured distance**.
+3. Under **Enter known length**, enter **1000** in **Real length of the scale bar**, matching the **1000 µm** label printed on this image.
+4. Check the calculated pixel size under **Apply the result**, then click **Apply pixel size to Preset**. The plugin switches back to Preset and fills in **Pixel size**.
 
-- Select “Point” in the “Preset Mode” section.
+The calculation is **known length in µm ÷ measured distance in map units**. In the GIF, approximately 1149 map units represent 1000 µm, giving approximately **0.87 µm per map unit**. Use the measured distance reported for your own image. A map unit represents a pixel only when your map coordinates use image pixels.
 
-  [[/images/image006.png]]
+Click the map again to start a new measurement. See [Pixel Size measurement](https://github.com/wiscsims/wiscsims_tool/wiki/Estimate-Pixel-Size-of-the-image) for the enlarged scale bar, a still screenshot, and the calculation.
 
-- Modify comment as you like. Comments are like IDs for SIMS spots.  
+## 4. Set spot size and comments
 
-  [[/images/image007.png]]
+Back in **Preset**:
 
-- Click on the image to select SIMS spots.
+1. Set **Spot diameter** to the planned SIMS spot diameter in µm.
+2. Confirm the calibrated **Pixel size**, shown in `µm / unit`.
+3. Enter a **Spot comment**, such as `spot-{}`.
+4. Enable **Auto-number spots** and choose the **Next number**. For example, `spot-{}` creates `spot-1`, `spot-2`, and so on. Use `spot-{:04}` for four-digit numbering.
 
-  [[/images/image008.png]]
+**Reset** returns the next number to 1. **Restart on comment change** restarts numbering when you edit the template.
 
-Please avoid edges, cracks and structures (black dots). They may affect quality of data.
+Spot diameter in map units is `spot diameter in µm / pixel size`. Changing either size setting also changes the selected layer's symbol units to **Map Units**.
 
+## 5. Place and adjust spots
 
-You can find more details of the plugin in the [readme](https://github.com/wiscsims/wiscsims_tool#usage) of plugin’s GitHub page.
+### Point
 
+Select **Point**, then left click the sample image to add a spot.
 
+- **Preview spot at pointer** shows the spot outline before placement.
+- **Preview comment at pointer** shows the next comment.
+- **Confirm comment on add** opens a comment editor before adding each spot.
 
+Choose suitable sample areas. Avoid edges, cracks, and dark inclusions or structures that could affect data quality.
+
+### Line
+
+1. Select **Line**.
+2. Choose **Spot count** for evenly spaced spots including both endpoints, or **Fixed step** for an exact spacing in µm.
+3. Left click the start, move the pointer to preview the line, then left or right click its end.
+4. Check the preview and the number of spots ready to add. Click **Add line spots** to save them.
+
+Fixed step takes priority over including the endpoint. For example, a 130 µm line with a 20 µm step creates seven spots at 0–120 µm from the start and leaves the last 10 µm empty.
+
+<a href="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/preset-line-current.png"><img src="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/preset-line-current.png" width="900" alt="Line preview with a 20 micrometer fixed step over a 130 micrometer line, producing seven spots"></a>
+
+### Grid
+
+1. Select **Grid** and set the horizontal and vertical step sizes in µm, **Columns**, **Rows**, and **Analysis order**.
+2. Left click the first spot's position. Review the preview and adjust the settings, or click another position to move the grid.
+3. Click **Add grid spots** to save it.
+
+Negative step sizes reverse direction. **Horizontal, then Vertical** numbers across rows; **Vertical, then Horizontal** numbers down columns. The preview follows the current map rotation.
+
+<a href="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/preset-grid-current.png"><img src="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/preset-grid-current.png" width="900" alt="Grid preview with four columns and three rows, numbered down each column"></a>
+
+Line and Grid each allow up to 5,000 spots per placement. A preview is saved when you click its add button; the button stays disabled until the preview is valid.
+
+### Correct a spot
+
+| Action | Control |
+| --- | --- |
+| Move an existing spot | Hold **Shift** and drag it |
+| Edit its comment | Hold **Option / Alt** and click the spot |
+| Delete it | Hold **Option / Alt + Shift** and click the spot, then confirm |
+| Undo an addition, move, comment edit, or deletion | Click **Undo last edit** |
+
+Option / Alt + click on empty space does nothing. The comment editor also offers deletion.
+
+## 6. Save the session
+
+Save the QGIS project in your SIMS folder and keep the project, sample images, and all shapefile files together. Reopen the project to check that its images and spot layers load correctly before sharing the folder.
+
+For Excel session-data import and other details, see the plugin [README](https://github.com/wiscsims/wiscsims_tool#usage). Exporting preset spots to a WiscSIMS Excel session workbook is not currently implemented in this development version.
