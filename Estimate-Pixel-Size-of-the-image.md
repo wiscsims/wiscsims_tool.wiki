@@ -1,18 +1,20 @@
-Use the **Pixel Size** tab to measure image scale from a known scale bar and apply it to **Preset**. This replaces the older method of adjusting pixel size manually in Line mode.
+Use this page when you need to set the image scale before choosing your first spot. Measure a known scale bar in **Pixel Size**, then apply the result to **Preset**.
 
 ## Choose the scale bar endpoints
 
 The microscopy image below has a scale bar labeled **1000 µm**. Use the small black vertical ticks at the left and right ends as your click positions.
 
-<a href="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/pixel-size-source.png"><img src="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/pixel-size-scale-bar.png" width="900" alt="Enlarged 1000 micrometer scale bar with the QGIS measurement line connecting its end ticks"></a>
+<a href="https://raw.githubusercontent.com/wiscsims/wiscsims_tool/d0e49b6fde12b2f9c76b5ea639fc08c5dc52d1c7/img/readme/pixel-size-source.png"><img src="https://raw.githubusercontent.com/wiscsims/wiscsims_tool/d0e49b6fde12b2f9c76b5ea639fc08c5dc52d1c7/img/readme/pixel-size-scale-bar.png" width="900" alt="Enlarged 1000 micrometer scale bar with the QGIS measurement line connecting its end ticks"></a>
 
 *The orange line is the plugin's measurement. Click the image to open the original microscopy image.*
 
 ## Watch the measurement
 
-<a href="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/pixel-size-measurement.gif"><img src="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/pixel-size-measurement.gif" width="1000" alt="GIF showing scale bar measurement, entering 1000 micrometers, and applying pixel size to Preset"></a>
+<a href="https://raw.githubusercontent.com/wiscsims/wiscsims_tool/d0e49b6fde12b2f9c76b5ea639fc08c5dc52d1c7/img/readme/pixel-size-measurement.gif"><img src="https://raw.githubusercontent.com/wiscsims/wiscsims_tool/d0e49b6fde12b2f9c76b5ea639fc08c5dc52d1c7/img/readme/pixel-size-measurement.gif" width="1000" alt="GIF showing scale bar measurement, entering 1000 micrometers, and applying pixel size to Preset"></a>
 
 *The blue circle highlights the pointer. Click the GIF to view it at full resolution.*
+
+[Watch the retained MP4 video](https://raw.githubusercontent.com/wiscsims/wiscsims_tool/d0e49b6fde12b2f9c76b5ea639fc08c5dc52d1c7/img/readme/pixel-size-measurement.mp4). This clip and the GIF are derived from the [complete Quick Start recording](https://raw.githubusercontent.com/wiscsims/wiscsims_tool/d0e49b6fde12b2f9c76b5ea639fc08c5dc52d1c7/img/readme/quick-start-complete.mp4). After the second click, the orange line connects the two selected ticks.
 
 ## Measure and apply
 
@@ -24,7 +26,7 @@ The microscopy image below has a scale bar labeled **1000 µm**. Use the small b
 
 You can measure pixel size before creating a preset layer. To start another measurement, click the map again.
 
-<a href="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/pixel-size-current.png"><img src="https://raw.githubusercontent.com/wiki/wiscsims/wiscsims_tool/images/current/pixel-size-current.png" width="400" alt="Pixel Size still screenshot with 1148.5 map units measured, 1000 micrometers entered, and a result displayed as 0.87 micrometers per map unit"></a>
+<a href="https://raw.githubusercontent.com/wiscsims/wiscsims_tool/d0e49b6fde12b2f9c76b5ea639fc08c5dc52d1c7/img/readme/pixel-size-current.png"><img src="https://raw.githubusercontent.com/wiscsims/wiscsims_tool/d0e49b6fde12b2f9c76b5ea639fc08c5dc52d1c7/img/readme/pixel-size-current.png" width="400" alt="Pixel Size still screenshot with 1148.5 map units measured, 1000 micrometers entered, and a result displayed as 0.87 micrometers per map unit"></a>
 
 ## Read the result
 
@@ -38,6 +40,6 @@ The still screenshot gives `1000 / 1148.5 ≈ 0.8707 µm / map unit`. The GIF us
 
 A map unit represents a pixel only when the map coordinates use image pixels. For a positioned or georeferenced image, the plugin uses the distance in its map coordinates.
 
-Once applied, Preset calculates spot diameter in map units as `spot diameter in µm / pixel size`. Set **Spot diameter** to your planned SIMS spot size before adding spots.
+Once applied, Preset calculates spot diameter in map units as `spot diameter in µm / pixel size`. Set **Spot diameter** for selecting your spots. For a 10 µm analysis spot, use about 12 µm to allow 20% extra margin.
 
-Return to the [WiscSIMS Tool Quick Start](https://github.com/wiscsims/wiscsims_tool/wiki/WiscSIMS-Tool-Quick-Start) to continue with Point, Line, or Grid placement.
+Return to [Quick Start, step 4](https://github.com/wiscsims/wiscsims_tool/wiki/WiscSIMS-Tool-Quick-Start#4-set-scale-and-spot-size) to set the spot diameter and choose your first point.
